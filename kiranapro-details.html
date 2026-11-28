@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KiranaPro by TAVORYXEN TECHNOLOGIES - Universal Shop Management App for retail businesses.">
+<title>KiranaPro | TAVORYXEN TECHNOLOGIES</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#07111f;
+  color:#f4f7ff;
+  line-height:1.7;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+header{
+  background:#0b1829;
+  border-bottom:1px solid #26364b;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  color:#28c5e5;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.back{
+  color:#28c5e5;
+  font-size:14px;
+}
+
+.container{
+  width:92%;
+  max-width:1050px;
+  margin:auto;
+}
+
+.hero{
+  text-align:center;
+  padding:75px 15px;
+  background:radial-gradient(circle at top,rgba(36,123,255,.25),transparent 65%);
+}
+
+.app-icon{
+  font-size:55px;
+  margin-bottom:12px;
+}
+
+.hero h1{
+  font-size:clamp(32px,6vw,48px);
+  margin-bottom:12px;
+}
+
+.hero h1 span{
+  color:#28c5e5;
+}
+
+.hero p{
+  color:#a9b8cc;
+  max-width:700px;
+  margin:auto;
+}
+
+.badge{
+  display:inline-block;
+  margin-top:18px;
+  padding:6px 14px;
+  border-radius:20px;
+  background:#123d32;
+  color:#00e6a0;
+  font-size:13px;
+}
+
+.buttons{
+  margin-top:25px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.button{
+  display:inline-block;
+  padding:12px 22px;
+  background:#247bff;
+  border-radius:7px;
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.button.secondary{
+  background:#087fbd;
+}
+
+section{
+  padding:55px 0;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.title h2{
+  font-size:28px;
+  margin-bottom:8px;
+}
+
+.title p{
+  color:#a9b8cc;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card{
+  background:linear-gradient(145deg,#12243a,#0d1a2b);
+  border:1px solid #26364b;
+  border-radius:13px;
+  padding:23px;
+}
+
+.icon{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.card h3{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.card p{
+  color:#a9b8cc;
+  font-size:14px;
+}
+
+.card ul{
+  padding-left:19px;
+  margin-top:12px;
+  color:#d5e1f1;
+  font-size:13px;
+}
+
+.card li{
+  margin:5px 0;
+}
+
+.shop-types{
+  background:#0b1829;
+}
+
+.shop-list{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.shop-list span{
+  background:#172b43;
+  border:1px solid #26364b;
+  border-radius:8px;
+  padding:10px 15px;
+  color:#d5e1f1;
+  font-size:14px;
+}
+
+.demo-info{
+  background:#10243a;
+  border:1px solid #26364b;
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  max-width:750px;
+  margin:auto;
+}
+
+.demo-info p{
+  color:#a9b8cc;
+  margin-top:10px;
+}
+
+.demo-info ul{
+  display:inline-block;
+  text-align:left;
+  margin:15px auto;
+  color:#d5e1f1;
+  font-size:14px;
+}
+
+.cta{
+  text-align:center;
+  background:radial-gradient(circle at center,rgba(36,123,255,.18),transparent 70%);
+}
+
+.cta p{
+  color:#a9b8cc;
+  max-width:650px;
+  margin:10px auto;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  border-top:1px solid #26364b;
+  color:#a9b8cc;
+  font-size:13px;
+}
+
+footer a{
+  color:#28c5e5;
+}
+
+@media(max-width:750px){
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:520px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  header{
+    flex-wrap:wrap;
+  }
+
+  .hero{
+    padding:55px 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">TAVORYXEN TECHNOLOGIES</a>
+  <a class="back" href="software.html">← Back to Software</a>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <div class="app-icon">🏪</div>
+
+    <h1><span>KiranaPro</span></h1>
+
+    <p>
+      Universal Shop Management App
+      <br>
+      Manage products, billing, inventory, customers
+      and daily business records in one place.
+    </p>
+
+    <span class="badge">Live Browser Demo Available</span>
+
+    <div class="buttons">
+      <a class="button" href="kiranapro-demo/" target="_blank" rel="noopener">
+        Try Live Demo
+      </a>
+
+      <a class="button secondary"
+         href="https://docs.google.com/forms/d/e/1FAIpQLSfvEwm4hJVSFoiyK7nMdNA9BnOkR47LtBGhkK3EZXwBqbClXg/viewform"
+         target="_blank" rel="noopener">
+        Request Product Details
+      </a>
+    </div>
+  </div>
+</div>
+
+<section>
+<div class="container">
+
+  <div class="title">
+    <h2>Manage Your Shop Easily</h2>
+    <p>Important tools for everyday shop management.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">📦</div>
+      <h3>Inventory Management</h3>
+      <p>Manage your shop products and keep track of available stock.</p>
+      <ul>
+        <li>Add and edit products</li>
+        <li>Manage product categories</li>
+        <li>Track stock quantities</li>
+        <li>Set low-stock limits</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧾</div>
+      <h3>Billing and Sales</h3>
+      <p>Create bills and maintain daily sales records.</p>
+      <ul>
+        <li>Create customer bills</li>
+        <li>Calculate bill totals</li>
+        <li>Update product stock</li>
+        <li>View previous bills</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">👥</div>
+      <h3>Customer Khata</h3>
+      <p>Maintain customer records and track outstanding balances.</p>
+      <ul>
+        <li>Customer records</li>
+        <li>Credit and payment entries</li>
+        <li>Outstanding balance tracking</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">🚚</div>
+      <h3>Supplier Management</h3>
+      <p>Keep supplier information and purchase-related records organized.</p>
+      <ul>
+        <li>Supplier records</li>
+        <li>Purchase entries</li>
+        <li>Supplier payment records</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">💰</div>
+      <h3>Expense Management</h3>
+      <p>Record daily business expenses and review spending.</p>
+      <ul>
+        <li>Add expenses</li>
+        <li>Expense categories</li>
+        <li>Review expense records</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Business Reports</h3>
+      <p>Review important business figures and records.</p>
+      <ul>
+        <li>Sales reports</li>
+        <li>Expense reports</li>
+        <li>Stock information</li>
+        <li>Business summaries</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section class="shop-types">
+<div class="container">
+
+  <div class="title">
+    <h2>For Different Types of Shops</h2>
+    <p>KiranaPro is designed for different retail business categories.</p>
+  </div>
+
+  <div class="shop-list">
+    <span>Grocery / Kirana Store</span>
+    <span>General Store</span>
+    <span>Clothing / Garments</span>
+    <span>Electronics</span>
+    <span>Medical / Pharmacy</span>
+    <span>Footwear</span>
+    <span>Cosmetics</span>
+    <span>Hardware</span>
+    <span>Mobile Accessories</span>
+    <span>Stationery / Books</span>
+    <span>Other Retail Shops</span>
+  </div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+  <div class="title">
+    <h2>Try the Limited Demo</h2>
+    <p>Explore the application in your browser before making a purchase enquiry.</p>
+  </div>
+
+  <div class="demo-info">
+    <h3>Demo Testing Rules</h3>
+
+    <p>
+      The browser demo uses sample data and has limited testing features.
+      Please do not enter real shop or customer information.
+    </p>
+
+    <ul>
+      <li>Maximum 5 newly added products</li>
+      <li>Maximum 3 newly created bills</li>
+      <li>Backup and Restore are disabled</li>
+      <li>Demo data resets when the demo session ends</li>
+    </ul>
+
+    <p>
+      This is a limited testing version, not the full licensed product.
+    </p>
+
+    <div class="buttons">
+      <a class="button" href="kiranapro-demo/" target="_blank" rel="noopener">
+        Open KiranaPro Demo
+      </a>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+
+  <div class="title">
+    <h2>Interested in KiranaPro?</h2>
+  </div>
+
+  <p>
+    Want to know about the full product, licensing or pricing?
+    Submit an enquiry through our software request form.
+  </p>
+
+  <div class="buttons">
+    <a class="button"
+       href="https://docs.google.com/forms/d/e/1FAIpQLSfvEwm4hJVSFoiyK7nMdNA9BnOkR47LtBGhkK3EZXwBqbClXg/viewform"
+       target="_blank" rel="noopener">
+      Send an Enquiry
+    </a>
+
+    <a class="button secondary" href="software.html">
+      Explore Other Software
+    </a>
+  </div>
+
+</div>
+</section>
+
+<footer>
+  <p>© <span id="year"></span> TAVORYXEN TECHNOLOGIES. All Rights Reserved.</p>
+  <p style="margin-top:10px;">KiranaPro – Universal Shop Management App</p>
+  <p style="margin-top:10px;">Created by <strong style="color:#28c5e5;">Fz_Sahil</strong></p>
+  <a href="index.html">Back to Home</a>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
