@@ -2,336 +2,104 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kirana Pro – Dukaan Manager</title>
-<meta name="theme-color" content="#0f766e">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f44">
+<meta name="description" content="CSC Services Pro – CSC portal links, PDF and image tools, and CSC center management by TAVORYXEN TECHNOLOGIES.">
+<title>CSC Services Pro – TAVORYXEN TECHNOLOGIES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+body{padding-top:42px}.side{top:42px;height:calc(100vh - 42px)}.top{top:42px}
+#demoTimer{position:fixed;z-index:250;top:0;left:0;right:0;height:42px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#071a37;color:#fff;font:600 13px Hind, sans-serif;letter-spacing:.2px;border-bottom:1px solid #27436e}
+#demoTimer strong{background:#ff9933;color:#0a1f44;padding:3px 12px;border-radius:20px;font:800 14px Sora,sans-serif}
+#demoExpired{display:none;position:fixed;inset:0;z-index:500;background:rgba(4,12,27,.96);align-items:center;justify-content:center;padding:20px;text-align:center}
+#demoExpired.show{display:flex}.demo-expired-box{max-width:420px;background:#fff;color:#0c1a30;border-radius:20px;padding:30px;box-shadow:0 15px 60px #0008}.demo-expired-mark{margin:auto;width:48px;height:48px;border-radius:14px;background:#ff9933;display:grid;place-items:center;font:800 25px Sora}.demo-expired-box h2{margin:15px 0 8px}.demo-expired-box p{color:#52617a}.demo-expired-box a{display:inline-block;margin-top:10px;padding:11px 18px;background:#1a56db;color:#fff;text-decoration:none;border-radius:10px;font-weight:700}
+@media(max-width:760px){body{padding-top:42px}.side{top:42px;height:calc(100vh - 42px)}.top{top:42px}}
+</style>
 </head>
 <body>
-
-<!-- Splash / loader -->
-<div id="splash">
-  <div class="splash-logo">🛒</div>
-  <div class="splash-title">Kirana <span>Pro</span></div>
-  <div class="splash-bar"><i></i></div>
-</div>
-
+<div id="lock" hidden><div class="lockbox"><div class="mark">C</div><h2>CSC Services Pro</h2><p data-t="enterpin">PIN डालें</p><input id="pinin" type="password" inputmode="numeric" maxlength="8"><button class="btn" id="pinbtn">Unlock</button></div></div>
 <div class="app">
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-icon">🛒</div>
-      <div>
-        <div class="brand-name" id="brandName">Kirana Pro</div>
-        <div class="brand-sub">Dukaan Manager</div>
-      </div>
-    </div>
-    <nav class="nav">
-      <a class="nav-item active" data-page="dashboard"><span class="ni">📊</span><span>Dashboard</span></a>
-      <a class="nav-item" data-page="billing"><span class="ni">🧾</span><span>Billing (POS)</span></a>
-      <a class="nav-item" data-page="inventory"><span class="ni">📦</span><span>Stock / Maal</span><b class="badge" id="lowBadge"></b></a>
-      <a class="nav-item" data-page="khata"><span class="ni">📒</span><span>Udhaar Khata</span></a>
-      <a class="nav-item" data-page="suppliers"><span class="ni">🚚</span><span>Supplier / Kharid</span></a>
-      <a class="nav-item" data-page="expenses"><span class="ni">💸</span><span>Kharcha</span></a>
-      <a class="nav-item" data-page="reports"><span class="ni">📈</span><span>Reports & Galla</span></a>
-      <a class="nav-item" data-page="settings"><span class="ni">⚙️</span><span>Settings</span></a>
-    </nav>
-    <div class="sidebar-foot">
-      <div class="tip">💡 Shortcut: <kbd>F2</kbd> naya bill</div>
-    </div>
+  <aside class="side">
+    <div class="brand" id="logo"><span class="mark">C</span><div><b>CSC Services Pro</b><small>by TAVORYXEN TECHNOLOGIES</small></div></div>
+    <nav id="nav"></nav>
+    <div class="sidefoot"><span>v1.1</span> Digital Seva Toolkit</div>
   </aside>
-
-  <!-- Main -->
-  <main class="main">
-    <header class="topbar">
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-      <div>
-        <h1 id="pageTitle">Dashboard</h1>
-        <div class="sub" id="clock"></div>
-      </div>
-      <div class="top-actions">
-        <button class="btn btn-primary" id="quickBill">＋ Naya Bill</button>
-        <button class="icon-btn" id="themeBtn" title="Dark / Light">🌙</button>
-      </div>
+  <div class="col">
+    <header class="top">
+      <span class="mark sm mb">C</span>
+      <input id="search" class="search" type="search" placeholder="🔍  वेबसाइट या टूल खोजें…">
+      <div class="acts"><button class="ic" id="langb" title="Language">हि/En</button><button class="ic" id="themeb" title="Theme">◐</button></div>
     </header>
-    <div class="card" style="padding:12px 16px;margin-bottom:18px;border-left:4px solid #f59e0b">
-      <b>🧪 LIMITED TEST DEMO</b>
-      <div class="muted" style="font-size:12px;margin-top:4px">Sirf sample data use karein. Apni asli dukaan ya grahak ki jaankari na daalein.</div>
-      <div id="demoUsage" style="font-weight:600;margin-top:6px">Naye Products: 0/5 • Naye Bills: 0/3</div>
-    </div>
-
-    <!-- DASHBOARD -->
-    <section class="page active" id="page-dashboard">
-      <div class="stats" id="statCards"></div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><h3>Pichhle 7 din ki bikri</h3><span class="muted" id="weekTotal"></span></div>
-          <canvas id="salesChart" height="220"></canvas>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>⚠️ Alerts</h3></div>
-          <div id="alertList" class="alert-list"></div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><h3>Haal ke bills</h3><a class="link" data-goto="reports">Sab dekhein →</a></div>
-          <div id="recentBills"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Sabse zyada udhaar</h3><a class="link" data-goto="khata">Khata →</a></div>
-          <div id="topDues"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BILLING -->
-    <section class="page" id="page-billing">
-      <div class="pos">
-        <div class="pos-left card">
-          <div class="pos-search">
-            <input id="posSearch" class="input" placeholder="🔍 Product naam ya barcode likhein / scan karein (Enter)" autocomplete="off">
-          </div>
-          <div class="chips" id="catChips"></div>
-          <div class="prod-grid" id="prodGrid"></div>
-        </div>
-        <div class="pos-right card">
-          <div class="card-head">
-            <h3>🧾 Bill</h3>
-            <div class="row gap">
-              <button class="btn btn-ghost sm" id="holdBtn" title="Bill hold karein">⏸ Hold</button>
-              <button class="btn btn-ghost sm" id="heldBtn">📋 Held <b id="heldCount">0</b></button>
-            </div>
-          </div>
-          <div class="row gap">
-            <select id="billCustomer" class="input"></select>
-            <button class="btn btn-ghost sm" id="addCustQuick" title="Naya grahak">＋</button>
-          </div>
-          <div class="cart" id="cart"></div>
-          <div class="totals">
-            <div class="trow"><span>Subtotal</span><b id="tSub">₹0</b></div>
-            <div class="trow"><span>Discount (₹)</span><input type="number" id="tDisc" class="input mini" value="0" min="0"></div>
-            <div class="trow muted"><span>GST (shamil)</span><span id="tGst">₹0</span></div>
-            <div class="trow grand"><span>Total</span><b id="tTotal">₹0</b></div>
-          </div>
-          <div class="paymodes" id="payModes">
-            <button class="pm active" data-mode="Cash">💵 Cash</button>
-            <button class="pm" data-mode="UPI">📱 UPI</button>
-            <button class="pm" data-mode="Card">💳 Card</button>
-            <button class="pm" data-mode="Udhaar">📒 Udhaar</button>
-          </div>
-          <div class="trow" id="cashRow"><span>Grahak ne diya</span><input type="number" id="cashGiven" class="input mini" placeholder="₹"></div>
-          <div class="trow change" id="changeRow"><span>Wapas dena (Change)</span><b id="changeAmt">₹0</b></div>
-          <div class="row gap">
-            <button class="btn btn-ghost" id="clearCart">🗑 Clear</button>
-            <button class="btn btn-primary grow" id="saveBill">✔ Bill Save & Print</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INVENTORY -->
-    <section class="page" id="page-inventory">
-      <div class="toolbar">
-        <input id="invSearch" class="input" placeholder="🔍 Maal dhundhein...">
-        <select id="invFilter" class="input">
-          <option value="all">Sab products</option>
-          <option value="low">Kam stock</option>
-          <option value="out">Stock khatam</option>
-          <option value="expiring">Expiry 30 din mein</option>
-          <option value="expired">Expired</option>
-        </select>
-        <button class="btn btn-ghost" id="reorderBtn">📝 Reorder List</button>
-        <button class="btn btn-primary" id="addProductBtn">＋ Naya Product</button>
-      </div>
-      <div class="mini-stats" id="invStats"></div>
-      <div class="card table-wrap">
-        <table class="table">
-          <thead><tr><th>Product</th><th>Category</th><th>Kharid ₹</th><th>Bikri ₹</th><th>Margin</th><th>Stock</th><th>Expiry</th><th></th></tr></thead>
-          <tbody id="invBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- KHATA -->
-    <section class="page" id="page-khata">
-      <div class="toolbar">
-        <input id="custSearch" class="input" placeholder="🔍 Grahak ka naam / phone">
-        <select id="custSort" class="input">
-          <option value="due">Sabse zyada baaki</option>
-          <option value="name">Naam se</option>
-          <option value="old">Purana udhaar pehle</option>
-        </select>
-        <button class="btn btn-primary" id="addCustBtn">＋ Naya Grahak</button>
-      </div>
-      <div class="mini-stats" id="khataStats"></div>
-      <div class="cust-grid" id="custGrid"></div>
-    </section>
-
-    <!-- SUPPLIERS -->
-    <section class="page" id="page-suppliers">
-      <div class="toolbar">
-        <input id="supSearch" class="input" placeholder="🔍 Supplier dhundhein">
-        <button class="btn btn-ghost" id="addPurchaseBtn">📥 Maal Aaya (Purchase)</button>
-        <button class="btn btn-primary" id="addSupBtn">＋ Naya Supplier</button>
-      </div>
-      <div class="mini-stats" id="supStats"></div>
-      <div class="cust-grid" id="supGrid"></div>
-      <div class="card">
-        <div class="card-head"><h3>Haal ki kharidari</h3></div>
-        <div id="purchaseList"></div>
-      </div>
-    </section>
-
-    <!-- EXPENSES -->
-    <section class="page" id="page-expenses">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><h3>Kharcha jodein</h3></div>
-          <form id="expForm" class="form">
-            <label>Category
-              <select id="expCat" class="input">
-                <option>Kiraya (Rent)</option><option>Bijli Bill</option><option>Staff Salary</option>
-                <option>Transport</option><option>Chai-Paani</option><option>Packing Material</option>
-                <option>Maintenance</option><option>Other</option>
-              </select>
-            </label>
-            <label>Rakam (₹)<input id="expAmt" type="number" class="input" required min="1"></label>
-            <label>Tareekh<input id="expDate" type="date" class="input" required></label>
-            <label>Note<input id="expNote" class="input" placeholder="optional"></label>
-            <button class="btn btn-primary">＋ Save Kharcha</button>
-          </form>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>Is mahine ka kharcha</h3><b id="expMonthTotal"></b></div>
-          <div id="expBreakdown"></div>
-        </div>
-      </div>
-      <div class="card table-wrap">
-        <table class="table">
-          <thead><tr><th>Tareekh</th><th>Category</th><th>Note</th><th>Rakam</th><th></th></tr></thead>
-          <tbody id="expBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- REPORTS -->
-    <section class="page" id="page-reports">
-      <div class="toolbar">
-        <select id="repRange" class="input">
-          <option value="today">Aaj</option>
-          <option value="yesterday">Kal</option>
-          <option value="7">Pichhle 7 din</option>
-          <option value="month">Is mahine</option>
-          <option value="custom">Custom</option>
-        </select>
-        <input type="date" id="repFrom" class="input hidden">
-        <input type="date" id="repTo" class="input hidden">
-        <button class="btn btn-ghost" id="exportCsv" hidden>⬇ CSV Export</button>
-      </div>
-      <div class="stats" id="repStats"></div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><h3>💰 Galla Hisab (Cash Drawer)</h3></div>
-          <div id="gallaBox"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>🏆 Top bikne wale products</h3></div>
-          <div id="topProducts"></div>
-        </div>
-      </div>
-      <div class="card table-wrap">
-        <div class="card-head"><h3>Saare Bills</h3></div>
-        <table class="table">
-          <thead><tr><th>Bill #</th><th>Samay</th><th>Grahak</th><th>Mode</th><th>Total</th><th>Munafa</th><th></th></tr></thead>
-          <tbody id="billsBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section class="page" id="page-settings">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><h3>🏪 Dukaan ki jaankari</h3></div>
-          <form id="setForm" class="form">
-            <label>Dukaan ka naam<input id="sName" class="input" required disabled></label>
-            <label>Dukaan ka type
-  <select id="sType" class="input" disabled>
-    <option value="Kirana">Kirana / General Store</option>
-    <option value="Clothing">Clothing / Garments</option>
-    <option value="Electronics">Electronics</option>
-    <option value="Medical">Medical / Pharmacy</option>
-    <option value="Footwear">Footwear / Shoes</option>
-    <option value="Cosmetics">Cosmetics / Beauty</option>
-    <option value="Hardware">Hardware / Building Material</option>
-    <option value="Mobile">Mobile / Accessories</option>
-    <option value="Stationery">Stationery / Books</option>
-    <option value="Other">Other Business</option>
-  </select>
-</label>
-
-            <label>Maalik ka naam<input id="sOwner" class="input" disabled></label>
-            <label>Phone<input id="sPhone" class="input" disabled></label>
-            <label>Pata (Address)<input id="sAddr" class="input" disabled></label>
-            <label>GSTIN (optional)<input id="sGst" class="input" disabled></label>
-            <label>UPI ID (bill par QR ke liye)<input id="sUpi" class="input" placeholder="naam@upi" disabled></label>
-            <label>Udhaar limit (default ₹)<input id="sLimit" type="number" class="input" disabled></label>
-            <label>Kam stock alert (default qty)<input id="sMin" type="number" class="input" disabled></label>
-            <button class="btn btn-primary" type="button" disabled>🔒 Demo mein locked</button>
-          </form>
-        </div>
-        <div class="card">
-          <div class="card-head"><h3>🧪 Demo Testing Rules</h3></div>
-          <div class="stack">
-            <div class="info-box" style="margin-top:0">
-              <b>Demo ki seemayein</b><br>
-              • Maximum 5 naye Products<br>
-              • Maximum 3 naye Bills<br>
-              • Backup aur Restore band<br>
-              • Data sirf is browser tab ke session mein rahega<br>
-              • Tab band hone par test data khatam ho jayega<br>
-              • Shop profile sample rahegi aur edit nahi hogi
-            </div>
-            <button class="btn btn-primary" id="restartDemoBtn">↻ Restart Demo (Sample Data Reset)</button>
-            <div class="info-box">
-              <b>Keyboard shortcuts</b><br>
-              <kbd>F2</kbd> Naya bill &nbsp; <kbd>F4</kbd> Bill save &nbsp; <kbd>Esc</kbd> Popup band
-            </div>
-          </div>
-          <div class="hidden" aria-hidden="true">
-            <button id="backupBtn" type="button"></button>
-            <input id="restoreFile" type="file">
-            <button id="demoBtn" type="button"></button>
-            <button id="resetBtn" type="button"></button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<!-- Mobile bottom nav -->
-<nav class="bottom-nav" id="bottomNav">
-  <a data-page="dashboard">📊<span>Home</span></a>
-  <a data-page="billing">🧾<span>Bill</span></a>
-  <a data-page="inventory">📦<span>Stock</span></a>
-  <a data-page="khata">📒<span>Khata</span></a>
-  <a data-page="reports">📈<span>Report</span></a>
-</nav>
-
-<!-- Modal -->
-<div class="modal-bg" id="modalBg">
-  <div class="modal" id="modal">
-    <div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose">✕</button></div>
-    <div class="modal-body" id="modalBody"></div>
+    <main id="view"><div class="card" id="boot"><b>CSC Services Pro लोड हो रहा है…</b><p class="note">अगर यह संदेश हट नहीं रहा: (1) zip को पहले Extract करें, (2) index.html, style.css और app.js तीनों एक ही फोल्डर में रखें, (3) फाइल Chrome / Edge / Firefox में खोलें (WhatsApp, Files या किसी preview ऐप में नहीं)।</p><noscript><p class="neg">ब्राउज़र में JavaScript बंद है – इसे चालू करें।</p></noscript></div></main>
+    <footer>© TAVORYXEN TECHNOLOGIES · CSC Services Pro</footer>
   </div>
 </div>
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>window.addEventListener('error',function(e){var b=document.getElementById('boot');if(b)b.insertAdjacentHTML('beforeend','<p style="color:#d63031">Error: '+String(e.message).replace(/</g,'&lt;')+'</p>')});</script>
 
-<div class="toasts" id="toasts"></div>
-<div id="printArea"></div>
+<script>
+(function(){
+  const KEY='cscpro_demo_started_v1';
+  const DATA='cscpro_demo_v1';
+  const LIMIT=10*60*1000;
+  let started=Number(localStorage.getItem(KEY));
+  if(!started || !Number.isFinite(started)){started=Date.now();localStorage.setItem(KEY,String(started));}
+  const expires=started+LIMIT;
+  function seed(){
+    if(localStorage.getItem(DATA)) return;
+    const today=new Date().toISOString().slice(0,10);
+    const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    const sample={
+      apps:[
+        {id:101,no:'CSC-1001',name:'Amit Kumar',mobile:'9000000001',service:'PAN Application',date:today,status:'Completed',charge:150,paid:150,cost:85,operator:'Demo Operator',docs:'Aadhaar, Photo, Signature',note:'Demo sample record'},
+        {id:102,no:'CSC-1002',name:'Neha Kumari',mobile:'9000000002',service:'Income Certificate',date:today,status:'Pending',charge:80,paid:30,cost:0,operator:'Demo Operator',docs:'Aadhaar, Ration Card',note:'Demo sample record'},
+        {id:103,no:'CSC-1003',name:'Rohit Singh',mobile:'9000000003',service:'Aadhaar Update',date:yesterday,status:'Processing',charge:100,paid:100,cost:60,operator:'Demo Operator',docs:'Aadhaar, Mobile',note:'Demo sample record'}
+      ],
+      exp:[{id:201,date:today,amt:50,note:'Stationery (demo sample)'},{id:202,date:yesterday,amt:100,note:'Internet (demo sample)'}],
+      prices:[
+        {service:'Aadhaar Update',price:100,docs:'Aadhaar, Mobile, Address Proof'},
+        {service:'PAN Application',price:150,docs:'Aadhaar, Photo, Signature'},
+        {service:'Income Certificate',price:80,docs:'Aadhaar, Ration Card, Self Declaration'},
+        {service:'Image to PDF',price:20,docs:'Photos'}
+      ],
+      pin:'',pinHash:'',pinSalt:'',theme:'light',lang:'hi',seq:4
+    };
+    localStorage.setItem(DATA,JSON.stringify(sample));
+  }
+  function makeUI(){
+    if(!document.getElementById('demoTimer')){
+      const bar=document.createElement('div');bar.id='demoTimer';
+      bar.innerHTML='<span>CSC Services Pro · LIVE DEMO</span><strong id="demoClock">10:00</strong>';
+      document.body.appendChild(bar);
+    }
+    if(!document.getElementById('demoExpired')){
+      const overlay=document.createElement('div');overlay.id='demoExpired';overlay.innerHTML=
+        '<div class="demo-expired-box"><div class="demo-expired-mark">C</div><h2>Demo Time Completed</h2><p>आपका 10 मिनट का CSC Services Pro डेमो समाप्त हो गया है। आगे उपयोग के लिए TAVORYXEN TECHNOLOGIES से संपर्क करें।</p><a href="../index.html">Back to Website</a></div>';
+      document.body.appendChild(overlay);
+    }
+  }
+  function finish(){
+    localStorage.removeItem(DATA);
+    localStorage.setItem('cscpro_demo_ended_v1','1');
+    const ov=document.getElementById('demoExpired');if(ov)ov.classList.add('show');
+    const clock=document.getElementById('demoClock');if(clock)clock.textContent='00:00';
+  }
+  function tick(){
+    const remain=expires-Date.now();
+    const clock=document.getElementById('demoClock');
+    if(remain<=0){finish();return;}
+    if(clock){const sec=Math.ceil(remain/1000);clock.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+  }
+  makeUI();
+  if(localStorage.getItem('cscpro_demo_ended_v1')==='1' || Date.now()>=expires){finish();}
+  else {seed();tick();setInterval(tick,500);}
+})();
+</script>
 
 <script src="app.js"></script>
 </body>
