@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f44">
+<meta name="description" content="CSC Services Pro – CSC portal links, PDF and image tools, and CSC center management by TAVORYXEN TECHNOLOGIES.">
+<title>CSC Services Pro – TAVORYXEN TECHNOLOGIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{padding-top:42px}.side{top:42px;height:calc(100vh - 42px)}.top{top:42px}
+#demoTimer{position:fixed;z-index:250;top:0;left:0;right:0;height:42px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#071a37;color:#fff;font:600 13px Hind, sans-serif;letter-spacing:.2px;border-bottom:1px solid #27436e}
+#demoTimer strong{background:#ff9933;color:#0a1f44;padding:3px 12px;border-radius:20px;font:800 14px Sora,sans-serif}
+#demoExpired{display:none;position:fixed;inset:0;z-index:500;background:rgba(4,12,27,.96);align-items:center;justify-content:center;padding:20px;text-align:center}
+#demoExpired.show{display:flex}.demo-expired-box{max-width:420px;background:#fff;color:#0c1a30;border-radius:20px;padding:30px;box-shadow:0 15px 60px #0008}.demo-expired-mark{margin:auto;width:48px;height:48px;border-radius:14px;background:#ff9933;display:grid;place-items:center;font:800 25px Sora}.demo-expired-box h2{margin:15px 0 8px}.demo-expired-box p{color:#52617a}.demo-expired-box a{display:inline-block;margin-top:10px;padding:11px 18px;background:#1a56db;color:#fff;text-decoration:none;border-radius:10px;font-weight:700}
+@media(max-width:760px){body{padding-top:42px}.side{top:42px;height:calc(100vh - 42px)}.top{top:42px}}
+</style>
+</head>
+<body>
+<div id="lock" hidden><div class="lockbox"><div class="mark">C</div><h2>CSC Services Pro</h2><p data-t="enterpin">PIN डालें</p><input id="pinin" type="password" inputmode="numeric" maxlength="8"><button class="btn" id="pinbtn">Unlock</button></div></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand" id="logo"><span class="mark">C</span><div><b>CSC Services Pro</b><small>by TAVORYXEN TECHNOLOGIES</small></div></div>
+    <nav id="nav"></nav>
+    <div class="sidefoot"><span>v1.1</span> Digital Seva Toolkit</div>
+  </aside>
+  <div class="col">
+    <header class="top">
+      <span class="mark sm mb">C</span>
+      <input id="search" class="search" type="search" placeholder="🔍  वेबसाइट या टूल खोजें…">
+      <div class="acts"><button class="ic" id="langb" title="Language">हि/En</button><button class="ic" id="themeb" title="Theme">◐</button></div>
+    </header>
+    <main id="view"><div class="card" id="boot"><b>CSC Services Pro लोड हो रहा है…</b><p class="note">अगर यह संदेश हट नहीं रहा: (1) zip को पहले Extract करें, (2) index.html, style.css और app.js तीनों एक ही फोल्डर में रखें, (3) फाइल Chrome / Edge / Firefox में खोलें (WhatsApp, Files या किसी preview ऐप में नहीं)।</p><noscript><p class="neg">ब्राउज़र में JavaScript बंद है – इसे चालू करें।</p></noscript></div></main>
+    <footer>© TAVORYXEN TECHNOLOGIES · CSC Services Pro</footer>
+  </div>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>window.addEventListener('error',function(e){var b=document.getElementById('boot');if(b)b.insertAdjacentHTML('beforeend','<p style="color:#d63031">Error: '+String(e.message).replace(/</g,'&lt;')+'</p>')});</script>
+
+<script>
+(function(){
+  const KEY='cscpro_demo_started_v1';
+  const DATA='cscpro_demo_v1';
+  const LIMIT=10*60*1000;
+  let started=Number(localStorage.getItem(KEY));
+  if(!started || !Number.isFinite(started)){started=Date.now();localStorage.setItem(KEY,String(started));}
+  const expires=started+LIMIT;
+  function seed(){
+    if(localStorage.getItem(DATA)) return;
+    const today=new Date().toISOString().slice(0,10);
+    const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+    const sample={
+      apps:[
+        {id:101,no:'CSC-1001',name:'Amit Kumar',mobile:'9000000001',service:'PAN Application',date:today,status:'Completed',charge:150,paid:150,cost:85,operator:'Demo Operator',docs:'Aadhaar, Photo, Signature',note:'Demo sample record'},
+        {id:102,no:'CSC-1002',name:'Neha Kumari',mobile:'9000000002',service:'Income Certificate',date:today,status:'Pending',charge:80,paid:30,cost:0,operator:'Demo Operator',docs:'Aadhaar, Ration Card',note:'Demo sample record'},
+        {id:103,no:'CSC-1003',name:'Rohit Singh',mobile:'9000000003',service:'Aadhaar Update',date:yesterday,status:'Processing',charge:100,paid:100,cost:60,operator:'Demo Operator',docs:'Aadhaar, Mobile',note:'Demo sample record'}
+      ],
+      exp:[{id:201,date:today,amt:50,note:'Stationery (demo sample)'},{id:202,date:yesterday,amt:100,note:'Internet (demo sample)'}],
+      prices:[
+        {service:'Aadhaar Update',price:100,docs:'Aadhaar, Mobile, Address Proof'},
+        {service:'PAN Application',price:150,docs:'Aadhaar, Photo, Signature'},
+        {service:'Income Certificate',price:80,docs:'Aadhaar, Ration Card, Self Declaration'},
+        {service:'Image to PDF',price:20,docs:'Photos'}
+      ],
+      pin:'',pinHash:'',pinSalt:'',theme:'light',lang:'hi',seq:4
+    };
+    localStorage.setItem(DATA,JSON.stringify(sample));
+  }
+  function makeUI(){
+    if(!document.getElementById('demoTimer')){
+      const bar=document.createElement('div');bar.id='demoTimer';
+      bar.innerHTML='<span>CSC Services Pro · LIVE DEMO</span><strong id="demoClock">10:00</strong>';
+      document.body.appendChild(bar);
+    }
+    if(!document.getElementById('demoExpired')){
+      const overlay=document.createElement('div');overlay.id='demoExpired';overlay.innerHTML=
+        '<div class="demo-expired-box"><div class="demo-expired-mark">C</div><h2>Demo Time Completed</h2><p>आपका 10 मिनट का CSC Services Pro डेमो समाप्त हो गया है। आगे उपयोग के लिए TAVORYXEN TECHNOLOGIES से संपर्क करें।</p><a href="../index.html">Back to Website</a></div>';
+      document.body.appendChild(overlay);
+    }
+  }
+  function finish(){
+    localStorage.removeItem(DATA);
+    localStorage.setItem('cscpro_demo_ended_v1','1');
+    const ov=document.getElementById('demoExpired');if(ov)ov.classList.add('show');
+    const clock=document.getElementById('demoClock');if(clock)clock.textContent='00:00';
+  }
+  function tick(){
+    const remain=expires-Date.now();
+    const clock=document.getElementById('demoClock');
+    if(remain<=0){finish();return;}
+    if(clock){const sec=Math.ceil(remain/1000);clock.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+  }
+  makeUI();
+  if(localStorage.getItem('cscpro_demo_ended_v1')==='1' || Date.now()>=expires){finish();}
+  else {seed();tick();setInterval(tick,500);}
+})();
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>
